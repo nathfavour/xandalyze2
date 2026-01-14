@@ -22,32 +22,32 @@ import {
 import { PNode, NetworkStats, AIReport } from '../types';
 import { fetchPNodes } from '../services/pNodeService';
 import { generateNetworkReport } from '../services/aiService';
-import { StatCard } from '../components/StatCard';
+import { StatCard } from './StatCard';
 import { NAV_ITEMS } from '../constants';
 import Image from 'next/image';
 
 // Dynamic imports for heavy components
-const NodeTable = dynamic(() => import('../components/NodeTable').then(mod => mod.NodeTable), {
+const NodeTable = dynamic(() => import('./NodeTable').then(mod => mod.NodeTable), {
     loading: () => <div className="w-full h-80 bg-white/5 animate-pulse rounded-2xl border border-white/10" />,
     ssr: false
 });
 
-const GeographicalMap = dynamic(() => import('../components/GeographicalMap').then(mod => mod.GeographicalMap), {
+const GeographicalMap = dynamic(() => import('./GeographicalMap').then(mod => mod.GeographicalMap), {
     loading: () => <div className="w-full h-[500px] bg-white/5 animate-pulse rounded-3xl border border-white/10" />,
     ssr: false
 });
 
-const LatencyChart = dynamic(() => import('../components/DashboardCharts').then(mod => mod.LatencyChart), {
+const LatencyChart = dynamic(() => import('./DashboardCharts').then(mod => mod.LatencyChart), {
     loading: () => <div className="w-full h-[350px] bg-white/5 animate-pulse rounded-2xl border border-white/10" />,
     ssr: false
 });
 
-const StatusPieChart = dynamic(() => import('../components/DashboardCharts').then(mod => mod.StatusPieChart), {
+const StatusPieChart = dynamic(() => import('./DashboardCharts').then(mod => mod.StatusPieChart), {
     loading: () => <div className="w-full h-[350px] bg-white/5 animate-pulse rounded-2xl border border-white/10" />,
     ssr: false
 });
 
-const AICommandSidebar = dynamic(() => import('../components/ai/AICommandSidebar').then(mod => mod.AICommandSidebar), {
+const AICommandSidebar = dynamic(() => import('./ai/AICommandSidebar').then(mod => mod.AICommandSidebar), {
     ssr: false
 });
 
@@ -207,8 +207,8 @@ export function DashboardContent({ initialNodes }: DashboardContentProps) {
                                     }
                                 }}
                                 className={`w-full flex items-center p-3 rounded-xl transition-all duration-200 group ${active
-                                        ? 'bg-xandeum-blue/10 text-xandeum-blue shadow-sm border border-xandeum-blue/20'
-                                        : 'text-slate-400 hover:bg-white/5 hover:text-slate-200'
+                                    ? 'bg-xandeum-blue/10 text-xandeum-blue shadow-sm border border-xandeum-blue/20'
+                                    : 'text-slate-400 hover:bg-white/5 hover:text-slate-200'
                                     } ${isSidebarCollapsed ? 'justify-center' : ''}`}
                                 title={isSidebarCollapsed ? item.name : ''}
                             >
@@ -262,8 +262,8 @@ export function DashboardContent({ initialNodes }: DashboardContentProps) {
                             onClick={() => setIsCommandSidebarOpen(!isCommandSidebarOpen)}
                             title="Xandalyze AI"
                             className={`flex items-center justify-center p-2 rounded-lg transition-all ${isCommandSidebarOpen
-                                    ? 'bg-xandeum-blue text-white shadow-lg shadow-xandeum-blue/20'
-                                    : 'bg-xandeum-blue/10 border border-xandeum-blue/20 text-xandeum-blue hover:bg-xandeum-blue/20'
+                                ? 'bg-xandeum-blue text-white shadow-lg shadow-xandeum-blue/20'
+                                : 'bg-xandeum-blue/10 border border-xandeum-blue/20 text-xandeum-blue hover:bg-xandeum-blue/20'
                                 }`}
                         >
                             <Sparkles size={18} />
@@ -396,8 +396,8 @@ export function DashboardContent({ initialNodes }: DashboardContentProps) {
                                         }
                                     }}
                                     className={`flex flex-col items-center justify-center p-2 rounded-xl transition-all duration-200 ${active
-                                            ? 'text-xandeum-blue'
-                                            : 'text-slate-400 hover:text-slate-200'
+                                        ? 'text-xandeum-blue'
+                                        : 'text-slate-400 hover:text-slate-200'
                                         }`}
                                 >
                                     <Icon size={20} className={active ? 'text-xandeum-blue' : 'text-slate-400'} />
@@ -480,7 +480,7 @@ export function DashboardContent({ initialNodes }: DashboardContentProps) {
                                         <div className="flex items-center justify-between mb-4">
                                             <span className="text-slate-400 font-bold text-xs uppercase tracking-widest">Network Health Index</span>
                                             <span className={`text-2xl font-black ${aiReport.healthScore > 80 ? 'text-emerald-400' :
-                                                    aiReport.healthScore > 60 ? 'text-yellow-400' : 'text-rose-400'
+                                                aiReport.healthScore > 60 ? 'text-yellow-400' : 'text-rose-400'
                                                 }`}>
                                                 {aiReport.healthScore}%
                                             </span>
@@ -488,8 +488,8 @@ export function DashboardContent({ initialNodes }: DashboardContentProps) {
                                         <div className="w-full h-4 bg-slate-950 rounded-full overflow-hidden p-1 border border-slate-800">
                                             <div
                                                 className={`h-full rounded-full transition-all duration-1000 ease-out ${aiReport.healthScore > 80 ? 'bg-gradient-to-r from-emerald-600 to-emerald-400' :
-                                                        aiReport.healthScore > 60 ? 'bg-gradient-to-r from-yellow-600 to-yellow-400' :
-                                                            'bg-gradient-to-r from-rose-600 to-rose-400'
+                                                    aiReport.healthScore > 60 ? 'bg-gradient-to-r from-yellow-600 to-yellow-400' :
+                                                        'bg-gradient-to-r from-rose-600 to-rose-400'
                                                     }`}
                                                 style={{ width: `${aiReport.healthScore}%` }}
                                             />
