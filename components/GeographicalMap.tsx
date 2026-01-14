@@ -11,7 +11,7 @@ import {
 } from 'react-simple-maps';
 import { PNode } from '../types';
 
-const geoUrl = "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json";
+const geoUrl = "/world-110m.json";
 
 // Mapping locations to approximate coordinates
 const LOCATION_COORDS: Record<string, [number, number]> = {
@@ -72,10 +72,10 @@ export const GeographicalMap = ({ nodes }: { nodes: PNode[] }) => {
             </feMerge>
           </filter>
         </defs>
-        
+
         <Sphere id="rsm-sphere" stroke="#1e293b" strokeWidth={0.5} fill="transparent" />
         <Graticule id="rsm-graticule" stroke="#1e293b" strokeWidth={0.3} />
-        
+
         <Geographies geography={geoUrl}>
           {({ geographies }) =>
             geographies.map((geo) => (
@@ -113,10 +113,10 @@ export const GeographicalMap = ({ nodes }: { nodes: PNode[] }) => {
             <text
               textAnchor="middle"
               y={-15}
-              style={{ 
-                fontFamily: "system-ui", 
-                fill: "#94a3b8", 
-                fontSize: "8px", 
+              style={{
+                fontFamily: "system-ui",
+                fill: "#94a3b8",
+                fontSize: "8px",
                 fontWeight: "bold",
                 textTransform: "uppercase",
                 letterSpacing: "0.05em"
@@ -127,7 +127,7 @@ export const GeographicalMap = ({ nodes }: { nodes: PNode[] }) => {
           </Marker>
         ))}
       </ComposableMap>
-      
+
       <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#050505] via-transparent to-transparent opacity-60"></div>
     </div>
   );
